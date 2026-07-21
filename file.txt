@@ -1,0 +1,277 @@
+
+
+frontend/                             # React + TypeScript
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── eslint.config.js
+├── vitest.config.ts
+├── index.html
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── nginx.conf
+├── README.md
+├── public/
+│   └── favicon.ico
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    │
+    ├── app/
+    │   ├── router.tsx
+    │   ├── providers.tsx           # QueryClient + auth context wrapped here
+    │   └── store.ts
+    │
+    ├── assets/
+    │   └── styles/
+    │       ├── globals.css
+    │       └── variables.css
+    │
+    ├── components/
+    │   ├── ui/                     # Button, Input, Select, Modal, Table, Badge, Spinner...
+    │   ├── feedback/                # ErrorBoundary, PageLoader, NotFound
+    │   └── navigation/               # Sidebar, TopBar, UserMenu
+    │
+    ├── layouts/
+    │   ├── AuthLayout.tsx
+    │   ├── DashboardLayout.tsx
+    │   └── ExamLayout.tsx          # distraction-free, needed for timed attempts
+    │
+    ├── features/
+    │   ├── auth/
+    │   │   ├── api.ts
+    │   │   ├── hooks.ts            # useAuth, useLogout
+    │   │   ├── pages/
+    │   │   │   ├── LoginPage.tsx
+    │   │   │   ├── AuthCallbackPage.tsx
+    │   │   │   └── AccessDeniedPage.tsx
+    │   │   └── MicrosoftSignInButton.tsx
+    │   │
+    │   ├── users/                  # Admin-only role/status management
+    │   │   ├── api.ts
+    │   │   ├── hooks.ts
+    │   │   ├── types.ts
+    │   │   ├── components/         # UserTable, RoleSelector, UserActivationDialog
+    │   │   └── pages/
+    │   │       ├── UserListPage.tsx
+    │   │       └── UserDetailPage.tsx
+    │   │
+    │   ├── students/
+    │   │   ├── api.ts
+    │   │   ├── hooks.ts
+    │   │   ├── schema.ts           # zod/yup validation for StudentForm
+    │   │   ├── types.ts
+    │   │   ├── components/         # StudentForm, StudentTable, StudentStatusBadge
+    │   │   └── pages/
+    │   │       ├── StudentListPage.tsx
+    │   │       ├── StudentDetailPage.tsx
+    │   │       └── MyProfilePage.tsx
+    │   │
+    │   ├── batches/                # Batch + StudentBatch assignment
+    │   │   ├── api.ts
+    │   │   ├── hooks.ts
+    │   │   ├── schema.ts
+    │   │   ├── types.ts
+    │   │   ├── components/         # BatchForm, BatchTable, AssignStudentDialog
+    │   │   └── pages/
+    │   │       ├── BatchListPage.tsx
+    │   │       ├── BatchEditPage.tsx    # doubles as create (id param optional)
+    │   │       └── BatchDetailPage.tsx
+    │   │
+    │   ├── question-bank/          # Subjects + Questions (subject is a prerequisite, not standalone feature)
+    │   │   ├── api.ts              # subjectsApi + questionsApi split by function, same file OK
+    │   │   ├── hooks.ts
+    │   │   ├── schema.ts
+    │   │   ├── types.ts
+    │   │   ├── components/         # QuestionForm, QuestionTable, QuestionFilters, SubjectSelect
+    │   │   └── pages/
+    │   │       ├── SubjectListPage.tsx
+    │   │       ├── QuestionListPage.tsx
+    │   │       └── QuestionEditPage.tsx
+    │   │
+    │   ├── exams/                  # earns the extra structure — real state complexity
+    │   │   ├── api.ts              # examsApi + attemptsApi
+    │   │   ├── hooks/
+    │   │   │   ├── useExam.ts
+    │   │   │   ├── useExamAttempt.ts
+    │   │   │   ├── useExamTimer.ts
+    │   │   │   └── useAutoSaveAnswers.ts
+    │   │   ├── schema.ts
+    │   │   ├── types.ts
+    │   │   ├── state/
+    │   │   │   └── examAttemptStore.ts
+    │   │   ├── components/
+    │   │   │   ├── ExamForm.tsx
+    │   │   │   ├── QuestionSelector.tsx
+    │   │   │   ├── ExamTimer.tsx
+    │   │   │   ├── ExamNavigation.tsx
+    │   │   │   └── ExamSubmitDialog.tsx
+    │   │   └── pages/
+    │   │       ├── ExamListPage.tsx
+    │   │       ├── ExamEditPage.tsx
+    │   │       ├── AssignedExamsPage.tsx    # student view
+    │   │       ├── ExamAttemptPage.tsx
+    │   │       └── ExamResultPage.tsx       # also covers score summary — no separate scores feature needed
+    │   │
+    │   └── dashboard/
+    │       ├── api.ts
+    │       ├── hooks.ts
+    │       ├── components/         # DashboardCard, RecentExams
+    │       └── pages/
+    │           ├── AdminDashboardPage.tsx
+    │           ├── OperatorDashboardPage.tsx
+    │           ├── CounsellorDashboardPage.tsx
+    │           └── StudentDashboardPage.tsx
+    │
+    ├── lib/
+    │   ├── apiClient.ts
+    │   ├── queryKeys.ts
+    │   └── dateTime.ts
+    │
+    ├── guards/
+    │   ├── AuthGuard.tsx
+    │   └── RoleGuard.tsx           # covers guest/active-user checks via props, not separate files
+    │
+    ├── types/
+    │   ├── api.types.ts
+    │   └── pagination.types.ts
+    │
+    ├── utils/
+    │   ├── formatApiError.ts
+    │   └── permissions.ts
+    │
+    └── test/
+        ├── setup.ts
+        ├── renderWithProviders.tsx
+        └── handlers.ts
+
+
+
+
+
+
+
+backend/                              # Django + DRF
+├── manage.py
+├── pyproject.toml
+├── requirements/
+│   ├── base.txt
+│   ├── local.txt                    # dev + test deps together
+│   └── production.txt
+├── .env.example
+├── Dockerfile
+├── entrypoint.sh
+├── pytest.ini
+├── ruff.toml
+├── README.md
+├── config/
+│   ├── asgi.py
+│   ├── wsgi.py
+│   ├── urls.py
+│   └── settings/
+│       ├── base.py
+│       ├── local.py                 # used for both dev and tests
+│       └── production.py
+├── apps/
+│   ├── authentication/
+│   │   ├── views.py
+│   │   ├── services.py
+│   │   ├── exceptions.py
+│   │   ├── microsoft/               # justified — real SSO claims/token validation
+│   │   │   ├── client.py
+│   │   │   ├── claims.py
+│   │   │   └── validators.py
+│   │   └── tests/
+│   │       ├── test_login.py
+│   │       └── test_tenant_validation.py
+│   │
+│   ├── users/
+│   │   ├── models.py
+│   │   ├── permissions.py
+│   │   ├── services.py
+│   │   ├── selectors.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── migrations/
+│   │   └── tests/
+│   │       ├── factories.py
+│   │       ├── test_models.py
+│   │       ├── test_permissions.py
+│   │       └── test_api.py
+│   │
+│   ├── students/
+│   │   ├── models.py
+│   │   ├── permissions.py
+│   │   ├── services.py
+│   │   ├── selectors.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── migrations/
+│   │   └── tests/
+│   │       ├── factories.py
+│   │       ├── test_models.py
+│   │       ├── test_services.py
+│   │       └── test_api.py
+│   │
+│   ├── academics/                   # Batch + Subject + StudentBatch — tightly coupled, one app
+│   │   ├── models.py
+│   │   ├── permissions.py
+│   │   ├── services.py
+│   │   ├── selectors.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── migrations/
+│   │   └── tests/
+│   │       ├── factories.py
+│   │       ├── test_batch_models.py
+│   │       ├── test_subject_models.py
+│   │       ├── test_student_enrolments.py
+│   │       └── test_api.py
+│   │
+│   ├── question_bank/
+│   │   ├── models.py
+│   │   ├── permissions.py
+│   │   ├── services.py
+│   │   ├── selectors.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── migrations/
+│   │   └── tests/
+│   │       ├── factories.py
+│   │       ├── test_models.py
+│   │       └── test_api.py
+│   │
+│   ├── exams/                       # earns extra files: scoring logic, submission service
+│   │   ├── models.py                # Exam, ExamBatch, ExamQuestion, ExamAttempt, AttemptAnswer
+│   │   ├── permissions.py
+│   │   ├── services.py              # start_attempt, submit_attempt
+│   │   ├── selectors.py
+│   │   ├── scoring.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── migrations/
+│   │   └── tests/
+│   │       ├── factories.py
+│   │       ├── test_exam_models.py
+│   │       ├── test_attempt_service.py
+│   │       ├── test_scoring.py
+│   │       └── test_api.py
+│   │
+│   └── common/
+│       ├── models.py                # e.g. TimeStampedModel base
+│       ├── exceptions.py
+│       ├── pagination.py
+│       ├── permissions.py
+│       ├── responses.py
+│       └── tests/
+│           └── test_pagination.py
+│
+├── static/
+│   └── .gitkeep
+├── media/
+│   └── .gitkeep
+└── scripts/
+    ├── create_admin.py
+    ├── seed_roles.py
+    └── seed_subjects.py
